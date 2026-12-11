@@ -6,6 +6,8 @@
 [![Clean Counterparts](https://img.shields.io/badge/Clean_Counterparts-0.0%25_FP-10b981)](benchmark/manifest.json)
 [![Execution Latency](https://img.shields.io/badge/Execution_Latency-%3C_150ms_Offline-amber)](benchmark/manifest.json)
 [![Live Platform](https://img.shields.io/badge/Live_Platform-parry.scopeledger.net-00e599)](https://parry.scopeledger.net)
+[![ChatGPT MCP Plugin](https://img.shields.io/badge/ChatGPT_Plugin-Approved_MCP-10a37f)](https://parry.scopeledger.net/mcp)
+[![AI-Ops1/Parry MCP server](https://glama.ai/mcp/servers/AI-Ops1/Parry/badges/score.svg)](https://glama.ai/mcp/servers/AI-Ops1/Parry)
 
 > **Zero style nitpicks. Zero token spend. 100% BYOK.**
 > Parry is a deterministic hybrid AST gatekeeper built to deflect hallucinated packages, training-cutoff API drift, structural AI slop, and subtle logic traps in AI-generated code before it reaches production.
@@ -98,6 +100,8 @@ Stop hallucinated packages and logic bugs before they ever reach a git commit.
   python parry.py mcp
   ```
   Exposes the `parry_verify_code` tool directly to Claude, Gemini, Cursor, and OpenAI Codex so the model inspects and self-heals its own code before saving.
+- **Approved ChatGPT MCP Plugin (Remote Streamable HTTP)**:
+  Search **"Parry Code Guardrail"** in the ChatGPT Plugins Directory or connect directly to `https://parry.scopeledger.net/mcp` (exposes `parry_verify_code`, `parry_audit_github_repo`, and `parry_benchmark_stats` — 100% free, read-only).
 - **OpenAI Codex CLI (`~/.codex/config.toml`)**:
   ```toml
   [mcp_servers.parry]

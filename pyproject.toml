@@ -10,10 +10,9 @@ readme = "README.md"
 authors = [
   { name = "Scopeledger", email = "shahbaz@scopeledger.net" }
 ]
-license = { text = "MIT" }
+license = "MIT"
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Topic :: Security",
   "Topic :: Software Development :: Quality Assurance"
@@ -26,3 +25,6 @@ Repository = "https://github.com/AI-Ops1/Parry"
 Documentation = "https://parry.scopeledger.net"
 Issues = "https://github.com/AI-Ops1/Parry/issues"
 Changelog = "https://github.com/AI-Ops1/Parry/releases"
+
+[tool.setuptools]
+py-modules = ["parry", "ide_hooks", "pr_shield_action"]
