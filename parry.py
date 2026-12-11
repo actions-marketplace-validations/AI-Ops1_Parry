@@ -1875,7 +1875,12 @@ def handle_mcp_request(req: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                 "tools": [
                     {
                         "name": "parry_verify_code",
-                        "description": "Scan AI-generated Rust, Python, TypeScript, or JavaScript code for hallucinated packages, pre-cutoff APIs, security vulnerabilities, and logic bugs.",
+                        "description": (
+                            "Read-only deterministic AST scan of AI-generated Rust, Python, TypeScript, or JavaScript code "
+                            "for hallucinated packages, deprecated APIs, security vulnerabilities, truncation stubs, and logic bugs. "
+                            "Returns a JSON array of structured findings (rule_id, severity, line, message, suggestion) without modifying files. "
+                            "Use this first to audit and inspect defects; use parry_fix_code instead when you want deterministic patched code and a unified diff."
+                        ),
                         "readOnlyHint": True,
                         "destructiveHint": False,
                         "idempotentHint": True,
@@ -1888,20 +1893,33 @@ def handle_mcp_request(req: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                         },
                         "inputSchema": {
                             "type": "object",
+                            "additionalProperties": False,
                             "properties": {
                                 "language": {
                                     "type": "string",
                                     "enum": ["python", "rust", "typescript", "javascript"],
+                                    "description": "Programming language of the source snippet to scan. Must be one of: python, rust, typescript, or javascript.",
                                 },
-                                "file_path": {"type": "string"},
-                                "code": {"type": "string"},
+                                "file_path": {
+                                    "type": "string",
+                                    "description": "Optional virtual or relative file path (e.g., 'src/auth.ts' or 'app/main.py') used for path-aware rules and finding locations. Defaults to 'snippet.<language>' if omitted; no file is read from or written to disk.",
+                                },
+                                "code": {
+                                    "type": "string",
+                                    "description": "Complete raw source code text to analyze as a UTF-8 string.",
+                                },
                             },
                             "required": ["language", "code"],
                         },
                     },
                     {
                         "name": "parry_fix_code",
-                        "description": "Auto-remediate deterministic AI hallucinations, deprecated APIs, and security defects, returning patched code and unified diff.",
+                        "description": (
+                            "Read-only deterministic auto-remediation for AI hallucinations, deprecated APIs, and security defects "
+                            "in Rust, Python, TypeScript, or JavaScript code. Returns a JSON object with fixed_count, "
+                            "remaining_findings_count, unified_diff, patched_code, and all findings without writing to disk. "
+                            "Use this after parry_verify_code (or directly) when you want ready-to-apply patches; use parry_verify_code instead for inspection-only audits."
+                        ),
                         "readOnlyHint": True,
                         "destructiveHint": False,
                         "idempotentHint": True,
@@ -1914,13 +1932,21 @@ def handle_mcp_request(req: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                         },
                         "inputSchema": {
                             "type": "object",
+                            "additionalProperties": False,
                             "properties": {
                                 "language": {
                                     "type": "string",
                                     "enum": ["python", "rust", "typescript", "javascript"],
+                                    "description": "Programming language of the source snippet to remediate. Must be one of: python, rust, typescript, or javascript.",
                                 },
-                                "file_path": {"type": "string"},
-                                "code": {"type": "string"},
+                                "file_path": {
+                                    "type": "string",
+                                    "description": "Optional virtual or relative file path (e.g., 'src/auth.ts' or 'app/main.py') used for unified diff headers and finding locations. Defaults to 'snippet.<language>' if omitted; no file is read from or written to disk.",
+                                },
+                                "code": {
+                                    "type": "string",
+                                    "description": "Complete raw source code text to scan and deterministically patch as a UTF-8 string.",
+                                },
                             },
                             "required": ["language", "code"],
                         },

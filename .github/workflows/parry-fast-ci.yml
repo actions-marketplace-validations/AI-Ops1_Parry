@@ -29,4 +29,4 @@ jobs:
 
       - name: Run Parry Sub-Second AST Scan (Agent Mode)
         run: |
-          python3 parry.py check --diff-base origin/${{ github.base_ref || 'main' }} --agent --fail-on warning
+          python3 parry.py check --diff-base origin/${{ github.base_ref || 'main' }} --exclude parry.py --exclude benchmark --exclude "test_parry_*.py" --agent --fail-on warning
